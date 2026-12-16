@@ -1,0 +1,21 @@
+user_name = "alice"
+people = ["bob", "carol", "dave", "erin", "frank", "grace", "heidi", "ivan"]
+repos = [
+  "hive", "acme-hive", "acme-app", "acme-bot", "acme-mcp", "acme-hq",
+  "acme-orders-api", "acme-fleet-api", "acme-auth-api", "orders-api", "fleet-api",
+  "auth-api", "portal-web", "acme-portal-web", "botyard-web", "botyard-mcp",
+  "orders-mcp", "ops-mcp", "acmeauth", "acme-prompts", "acme-claude-plugin",
+  "cloudcost", "board-reports", "usage-metrics", "contrib-review",
+  "robo-nodes", "lumo-people-tracker", "prompt-lab", "mechabot", "plumbcat",
+  "levelline", "newsboy", "acme-device-fleet", "agent-skills", "city-bus",
+]
+sites = ["ZORK", "PELAN", "QQRT", "QQUV", "BRAKE", "OKEX", "TRDAL", "XBDCSI"]
+github_orgs = ["acme-co", "alice-acme", "acme-bot"]
+ticket_prefixes = ["INV", "OPS", "BOT"]
+repo_prefixes = ["acme"]
+everyday_hosts = ["acme.com"]
+corpus_folders = [
+  "-home-vscode/memory",
+  "-home-vscode-src-acme-hive/memory",
+  "-workspaces-acme-hive/memory",
+]

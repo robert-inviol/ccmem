@@ -1,0 +1,10 @@
+# The words of your work. Copy to data/vocabulary.toml (gitignored); every key is optional.
+user_name = "alice"                      # what prompts, reminders and reports call you
+people = ["bob", "carol"]                # teammates, matched as person names
+repos = ["acme-api", "acme-web"]         # repo names matched in free text
+sites = ["NORTH", "SOUTH"]               # customer or site codes, matched as strong names
+github_orgs = ["acme-co"]                # owners whose owner/repo names are repos, not paths
+ticket_prefixes = ["ACME"]               # tracker prefixes: ACME-123 is a ticket
+repo_prefixes = ["acme"]                 # acme-<name> seen twice in the notes is a repo
+everyday_hosts = ["acme.com"]            # hosts in every kind of work, never a strong name
+corpus_folders = []                      # evaluation corpus folders; empty means all of them

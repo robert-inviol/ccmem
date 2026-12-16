@@ -1,0 +1,56 @@
+{
+ "trained_on": "recall-quality experiment, 57 cues, 158 hand-labelled document pairs with Haiku item labels, fitted 2026-11-29",
+ "bar": 0.25,
+ "bar_without_meaning": 0.45,
+ "relative": 0.7,
+ "ceiling_chars": 4000,
+ "usefulness_weight": 1.0,
+ "models": {
+  "with_meaning": {
+   "intercept": -2.7894,
+   "weights": {
+    "unit_similarity": -0.0191,
+    "document_similarity": 0.9215,
+    "item_gap": 0.1665,
+    "item_rank": -0.7226,
+    "keyword_strength": 1.5612,
+    "name_in_prompt": 0.038,
+    "name_in_tools_only": 3.6274,
+    "item_names_match": 0.2402,
+    "item_shared_words": 1.3117,
+    "age": -0.241,
+    "document_items": -0.3794,
+    "kind_rule": 0.6687,
+    "kind_reference": 0.2216,
+    "kind_no_card": 0.0,
+    "item_fact": 0.2899,
+    "item_decision": 0.4412,
+    "item_correction": -0.0622,
+    "item_dead_end": -0.5422,
+    "item_open_thread": 0.1824
+   }
+  },
+  "without_meaning": {
+   "intercept": -3.1908,
+   "weights": {
+    "keyword_strength": 1.4702,
+    "cue_keyword_strength": 0.9905,
+    "name_in_prompt": 0.08,
+    "name_in_tools_only": 2.2705,
+    "names_matched": 0.1613,
+    "item_names_match": 0.5917,
+    "item_shared_words": 2.1711,
+    "age": 0.0178,
+    "document_items": -0.6808,
+    "kind_rule": 0.3928,
+    "kind_reference": -0.1034,
+    "kind_no_card": 0.0,
+    "item_fact": -0.02,
+    "item_decision": 0.2531,
+    "item_correction": -0.2113,
+    "item_dead_end": -0.735,
+    "item_open_thread": -0.0315
+   }
+  }
+ }
+}

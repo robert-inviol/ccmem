@@ -1,0 +1,9 @@
+# Runtime data: transcript indexes, summaries, cards, caches (may hold private text)
+data/
+# Experiment inputs, outputs and run sandboxes built from real sessions and notes
+experiments/*/data/
+experiments/*/results/
+experiments/*/runs/
+.venv/
+__pycache__/
+.pytest_cache/

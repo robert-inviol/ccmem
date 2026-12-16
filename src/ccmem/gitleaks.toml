@@ -1,0 +1,55 @@
+# gitleaks config for the bulk dry-run cross-check: the default rule set plus
+# cloud-credential rules that mirror ccmem.redact. Data free.
+title = "ccmem"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "ccmem-azure-storage-account-key"
+description = "Azure storage AccountKey in a connection string"
+regex = '''(?i)AccountKey=([A-Za-z0-9+/]{20,}={0,2})'''
+secretGroup = 1
+keywords = ["accountkey="]
+
+[[rules]]
+id = "ccmem-azure-service-bus-key"
+description = "Service Bus SharedAccessKey"
+regex = '''(?i)SharedAccessKey=([A-Za-z0-9+/]{20,}={0,2})'''
+secretGroup = 1
+keywords = ["sharedaccesskey="]
+
+[[rules]]
+id = "ccmem-azure-sas-signature"
+description = "Azure SAS sig= query parameter"
+regex = '''(?:^|[^A-Za-z0-9_])sig=((?:[A-Za-z0-9+/=]|%[0-9A-Fa-f]{2}){20,})'''
+secretGroup = 1
+keywords = ["sig="]
+
+[[rules]]
+id = "ccmem-url-password"
+description = "Password in a URL"
+regex = '''://[^\s:/@"'\\]{1,128}:([^\s/@"'\\]{3,256})@[A-Za-z0-9\[]'''
+secretGroup = 1
+keywords = ["://"]
+[[rules.allowlists]]
+regexTarget = "secret"
+regexes = ['''^\$''', '''^\*+$''', '''(?i)^(password|pass|secret|xxx+)$''']
+
+[[rules]]
+id = "ccmem-cli-password"
+description = "Password argument to a database or az CLI"
+regex = '''(?i)\b(?:sqlcmd|bcp|osql|isql|mysql|mysqldump|mysqladmin|mariadb|mssql-cli|sqlpackage|az\s+login|invoke-sqlcmd|sshpass)\b[^\n]{0,400}?\s(?:-P|-p|--password|-password)(?:=|\s+|[^\s\-])["']?([^\s"'\\$`|;&<>()]{3,256})'''
+secretGroup = 1
+keywords = ["sqlcmd", "bcp", "osql", "isql", "mysql", "mariadb", "mssql-cli", "sqlpackage", "az login", "invoke-sqlcmd", "sshpass"]
+
+[[rules]]
+id = "ccmem-password-assignment"
+description = "password= / secret= / client_secret= / api_key= assignment"
+regex = '''(?i)(?:password|passwd|pwd|client_?secret|secret|api_?key)[A-Za-z0-9_.\-]{0,40}["'\\]{0,3}[ \t]*(?:=|:)[ \t]*\\?["']?([^\s"'`\\,;<>(){}\[\]|]{6,512})'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["pass", "pwd", "secret", "key"]
+[[rules.allowlists]]
+regexTarget = "secret"
+regexes = ['''^\$''', '''^\*+$''', '''^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$''']
